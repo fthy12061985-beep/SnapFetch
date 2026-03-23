@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gzyy | Premium Media Downloader</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* === PALET WARNA & VARIABEL === */
+        :root {
+            --bg-body: #09090b; /* Zinc 950 */
+            --bg-surface: #18181b; /* Zinc 900 */
+            --bg-card: rgba(24, 24, 27, 0.65);
+            --bg-input: rgba(39, 39, 42, 0.5);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-focus: rgba(255, 255, 255, 0.25);
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --accent-color: #ffffff;
+            --error-color: #f87171;
+            --success-color: #34d399;
+            
+            /* Warna Brand Platform */
+            --brand-yt: linear-gradient(135deg, #ff0000 0%, #ff4d4d 100%);
+            --brand-tt: linear-gradient(135deg, #00f2fe 0%, #fe0979 100%);
+            --brand-sp: linear-gradient(135deg, #1ed760 0%, #1db954 100%);
+            --brand-saweria: #F4A816;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* === NAVBAR === */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 20px 0;
+            background: rgba(9, 9, 11, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn {
+            background: var(--text-primary);
+            color: var(--bg-body) !important;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+        }
+
+        .nav-btn:hover {
+            background: #e4e4e7;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            padding: 160px 24px 80px;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Ambient Glow di belakang Hero */
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .hero::before {
+            top: 10%; left: 20%;
+            width: 40vw; height: 40vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 60%);
+        }
+
+        .hero::after {
+            bottom: 20%; right: 20%;
+            width: 30vw; height: 30vw;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 800px;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 48px;
+        }
+
+        /* === APP CONTAINER (KARTU DOWNLOADER) === */
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            background-color: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 32px 40px 40px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+            text-align: left;
+            margin: 0 auto;
+        }
+
+        /* === TABS NAVIGASI === */
+        .tabs-container {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover { color: var(--text-primary); }
+        .tab-btn.active { color: var(--text-primary); text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+
+        .tab-bg {
+            position: absolute;
+            top: 6px; bottom: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            z-index: 1;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 2px 4px rgba(0,0,0,0.2);
+            width: calc(33.333% - 4px); 
+        }
+
+        /* === HEADER APP (DALAM KARTU) === */
+        .app-header { margin-bottom: 32px; text-align: center; }
+        .app-header h2 { font-weight: 600; font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .header-icon { font-size: 1.2rem; background: var(--brand-yt); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: all 0.3s ease; }
+        .app-header p { color: var(--text-secondary); font-size: 0.9rem; font-weight: 300; }
+
+        /* === FORM & INPUT === */
+        .input-group { position: relative; margin-bottom: 8px; }
+        .url-input { width: 100%; padding: 16px 16px 16px 48px; background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); font-size: 1rem; outline: none; transition: all 0.3s ease; }
+        .url-input::placeholder { color: #71717a; font-weight: 300; }
+        .url-input:focus { background-color: rgba(39, 39, 42, 0.8); border-color: var(--border-focus); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05); }
+        .input-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #71717a; font-size: 1.1rem; pointer-events: none; transition: color 0.3s ease; }
+        .url-input:focus + .input-icon { color: var(--text-primary); }
+        
+        .error-message { color: var(--error-color); font-size: 0.85rem; margin-top: 8px; margin-bottom: 24px; display: flex; align-items: center; gap: 6px; opacity: 0; height: 0; overflow: hidden; transition: all 0.3s ease; padding-left: 4px; }
+        .error-message.visible { opacity: 1; height: 20px; }
+
+        /* === TOMBOL === */
+        .btn { width: 100%; padding: 16px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-primary { background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%); color: var(--bg-body); box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-secondary { background-color: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); margin-top: 12px; }
+        .btn-secondary:hover { background-color: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+
+        /* === AREA LOADING & HASIL === */
+        .progress-area { padding: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+        .spinner { width: 28px; height: 28px; border: 3px solid rgba(255, 255, 255, 0.1); border-top-color: var(--text-primary); border-radius: 50%; animation: spin 0.8s infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .progress-text { display: flex; flex-direction: column; gap: 4px; }
+        #status-text { font-size: 1rem; font-weight: 500; }
+        #percentage-text { font-size: 0.9rem; color: var(--text-secondary); }
+        .progress-track { width: 100%; height: 6px; background-color: var(--bg-input); border-radius: 6px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a1a1aa, #ffffff); border-radius: 6px; transition: width 0.3s ease; }
+
+        .result-card { display: flex; flex-direction: column; gap: 24px; }
+        .video-info { display: flex; gap: 16px; align-items: center; padding: 16px; background-color: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px; }
+        .video-thumbnail { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; background-color: var(--bg-input); }
+        .video-thumbnail.yt-format { width: 110px; height: 62px; }
+        .video-details { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+        .video-title { font-size: 0.95rem; font-weight: 500; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .video-meta { font-size: 0.8rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+        .platform-badge { background-color: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px; color: var(--text-primary); }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* === FITUR SECTION === */
+        .features {
+            padding: 80px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: 20px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(39, 39, 42, 0.4);
+        }
+
+        .feature-icon {
+            width: 48px; height: 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .feature-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+
+        /* === SUPPORT / SAWERIA SECTION === */
+        .support-section {
+            padding: 80px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .support-card {
+            background: linear-gradient(145deg, rgba(24,24,27,1) 0%, rgba(39,39,42,0.5) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Saweria Glow */
+        .support-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(244, 168, 22, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .support-card h2 { font-size: 1.8rem; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.03em; }
+        .support-card p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+        .btn-saweria {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--brand-saweria);
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(244, 168, 22, 0.3);
+        }
+
+        .btn-saweria:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(244, 168, 22, 0.4);
+            background-color: #f5b536;
+        }
+
+        /* === FOOTER === */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .features { grid-template-columns: 1fr; }
+            .app-container { padding: 32px 24px; }
+            .nav-links { display: none; } /* Hide links on mobile for cleaner look */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-layer-group"></i> Gzyy
+            </a>
+            <div class="nav-links">
+                <a href="#features">Fitur</a>
+                <a href="#support">Dukung Kami</a>
+                <a href="#support" class="nav-btn">Traktir Kopi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION & DOWNLOADER -->
+    <section class="hero">
+        <div class="badge">Platform All-in-One v2.0</div>
+        <h1>Semua Media. Satu Platform. Tanpa Batas.</h1>
+        <p>Unduh video dan audio kualitas tinggi dari YouTube, TikTok, dan Spotify secara instan. Tidak ada pop-up iklan, tidak perlu registrasi.</p>
+
+        <!-- KARTU DOWNLOADER -->
+        <div class="app-container">
+            <!-- TABS -->
+            <div class="tabs-container">
+                <div class="tab-bg" id="tab-bg"></div>
+                <button class="tab-btn active" data-platform="youtube" onclick="switchTab('youtube', 0)">
+                    <i class="fa-brands fa-youtube"></i> YouTube
+                </button>
+                <button class="tab-btn" data-platform="tiktok" onclick="switchTab('tiktok', 1)">
+                    <i class="fa-brands fa-tiktok"></i> TikTok
+                </button>
+                <button class="tab-btn" data-platform="spotify" onclick="switchTab('spotify', 2)">
+                    <i class="fa-brands fa-spotify"></i> Spotify
+                </button>
+            </div>
+
+            <!-- HEADER DINAMIS -->
+            <div class="app-header">
+                <h2><i class="fa-brands fa-youtube header-icon" id="main-icon"></i> <span id="main-title">YouTube Extractor</span></h2>
+                <p id="main-desc">Ekstrak audio MP3 kualitas tinggi dari YouTube.</p>
+            </div>
+
+            <!-- FORM -->
+            <section class="converter-section">
+                <form id="converter-form">
+                    <div class="input-group">
+                        <input type="text" id="url-input" class="url-input" placeholder="Tempel tautan YouTube di sini..." autocomplete="off">
+                        <i class="fa-solid fa-link input-icon" id="input-icon"></i>
+                    </div>
+                    
+                    <div class="error-message" id="error-message">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span id="error-text">Tautan tidak valid.</span>
+                    </div>
+                    
+                    <button type="submit" id="convert-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-bolt"></i> <span id="btn-text">Mulai Proses</span>
+                    </button>
+                </form>
+
+                <!-- LOADING AREA -->
+                <div class="progress-area hidden" id="progress-area">
+                    <div class="spinner"></div>
+                    <div class="progress-text">
+                        <span id="status-text">Memproses tautan...</span>
+                        <span id="percentage-text">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- RESULT CARD -->
+                <div class="result-card hidden" id="result-card">
+                    <div class="video-info">
+                        <img src="" alt="Thumbnail" class="video-thumbnail yt-format" id="res-thumb">
+                        <div class="video-details">
+                            <div class="video-title" id="res-title">Memuat...</div>
+                            <div class="video-meta">
+                                <span class="platform-badge" id="res-badge">Platform</span>
+                                <span id="res-type"><i class="fa-solid fa-circle-check" style="color:var(--success-color); margin-left: 6px;"></i> Siap</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button class="btn btn-primary" id="download-btn">
+                            <i class="fa-solid fa-arrow-down"></i> Unduh File
+                        </button>
+                        <button class="btn btn-secondary" id="convert-another-btn">
+                            Ekstrak Tautan Lain
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- FITUR SECTION -->
+    <section id="features" class="features">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Super Cepat</h3>
+            <p>Sistem kami dirancang untuk mengekstrak link dan menghasilkan tautan unduh hanya dalam hitungan detik tanpa jeda.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Aman & Privasi</h3>
+            <p>Tidak ada data pribadi yang disimpan. File diproses secara langsung melalui server dengan enkripsi yang aman.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-ban"></i></div>
+            <h3>Tanpa Iklan Spam</h3>
+            <p>Kami benci pop-up yang mengganggu sebanyak Anda. Nikmati antarmuka yang bersih dan fokus pada tujuan utama.</p>
+        </div>
+    </section>
+
+    <!-- SUPPORT / SAWERIA SECTION -->
+    <section id="support" class="support-section">
+        <div class="support-card">
+            <h2>Bantu Server Tetap Hidup</h2>
+            <p>Layanan ini sepenuhnya gratis dan bebas dari iklan yang mengganggu. Jika aplikasi ini membantu Anda, pertimbangkan untuk mentraktir developer kopi agar kami bisa terus membayar biaya server.</p>
+            
+            <a href="https://saweria.co/Gzyy" target="_blank" rel="noopener noreferrer" class="btn-saweria">
+                <i class="fa-solid fa-mug-hot"></i> Traktir Kopi via Saweria
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Gzyy Downloader. Dibangun dengan fokus pada privasi dan desain.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // === STATE & DATA PLATFORM ===
+        const platforms = {
+            youtube: {
+                icon: 'fa-youtube',
+                brandColor: 'var(--brand-yt)',
+                title: 'YouTube Extractor',
+                desc: 'Ekstrak audio MP3 kualitas tinggi dari YouTube.',
+                placeholder: 'Tempel tautan YouTube...',
+                btnText: 'Ekstrak MP3',
+                mockThumb: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=400&q=80',
+                mockTitle: 'Lo-Fi Hip Hop - Beats to Relax/Study to',
+                isSquare: false,
+                format: 'MP3'
+            },
+            tiktok: {
+                icon: 'fa-tiktok',
+                brandColor: 'var(--brand-tt)',
+                title: 'TikTok Saver',
+                desc: 'Unduh video TikTok tanpa watermark (Kualitas HD).',
+                placeholder: 'Tempel tautan TikTok...',
+                btnText: 'Unduh Video',
+                mockThumb: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?auto=format&fit=crop&w=400&q=80',
+                mockTitle: 'Viral Dance Challenge - No Watermark',
+                isSquare: false,
+                format: 'MP4'
+            },
+            spotify: {
+                icon: 'fa-spotify',
+                brandColor: 'var(--brand-sp)',
+                title: 'Spotify Downloader',
+                desc: 'Simpan lagu favorit langsung ke perangkat Anda.',
+                placeholder: 'Tempel tautan track Spotify...',
+                btnText: 'Unduh Track',
+                mockThumb: 'https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=400&q=80',
+                mockTitle: 'Midnight City - M83 (Official)',
+                isSquare: true,
+                format: 'MP3'
+            }
+        };
+
+        let currentPlatform = 'youtube';
+
+        // DOM Elements
+        const tabBg = document.getElementById('tab-bg');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const mainIcon = document.getElementById('main-icon');
+        const mainTitle = document.getElementById('main-title');
+        const mainDesc = document.getElementById('main-desc');
+        const urlInput = document.getElementById('url-input');
+        const btnText = document.getElementById('btn-text');
+        const inputIcon = document.getElementById('input-icon');
+        
+        const form = document.getElementById('converter-form');
+        const progressArea = document.getElementById('progress-area');
+        const resultCard = document.getElementById('result-card');
+        const convertAnotherBtn = document.getElementById('convert-another-btn');
+        const downloadBtn = document.getElementById('download-btn'); // Tombol unduh
+
+        const RAPIDAPI_KEY = 'f57c829ab4msh70fe23ce1b5059ap1c7fddjsnf4cabf208fa4';
+        let currentDownloadUrl = '';
+
+        // Fungsi Ganti Tab
+        function switchTab(platform, index) {
+            tabBg.style.transform = `translateX(${index * 100}%)`;
+            
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            tabBtns[index].classList.add('active');
+
+            resetUI();
+            currentPlatform = platform;
+            const data = platforms[platform];
+
+            mainIcon.style.opacity = '0';
+            mainTitle.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainIcon.className = `fa-brands ${data.icon} header-icon`;
+                mainIcon.style.background = data.brandColor;
+                mainIcon.style.webkitBackgroundClip = 'text';
+                
+                mainTitle.textContent = data.title;
+                mainDesc.textContent = data.desc;
+                urlInput.placeholder = data.placeholder;
+                btnText.textContent = data.btnText;
+                inputIcon.className = `fa-brands ${data.icon} input-icon`;
+
+                mainIcon.style.opacity = '1';
+                mainTitle.style.opacity = '1';
+            }, 150);
+        }
+
+        // Fungsi "Smart Extract" untuk mencari URL media jika struktur JSON API berubah
+        function findMediaUrl(obj) {
+            if (typeof obj === 'string' && obj.startsWith('http') && !obj.match(/\.(jpg|jpeg|png|webp|gif)$/i)) return obj;
+            if (typeof obj !== 'object' || obj === null) return null;
+            for (let key in obj) {
+                if (key.match(/(url|link|play|download|hd)/i)) {
+                    if (typeof obj[key] === 'string' && obj[key].startsWith('http') && !obj[key].match(/\.(jpg|jpeg|png|webp|gif)$/i)) return obj[key];
+                }
+                const res = findMediaUrl(obj[key]);
+                if (res) return res;
+            }
+            return null;
+        }
+
+        // Action Form Submit (Fetch 3 API Nyata)
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = urlInput.value.trim();
+
+            if (!url) {
+                document.getElementById('error-text').textContent = 'Tautan tidak boleh kosong.';
+                document.getElementById('error-message').classList.add('visible');
+                return;
+            }
+
+            document.getElementById('error-message').classList.remove('visible');
+            form.classList.add('hidden');
+            progressArea.classList.remove('hidden');
+            
+            const progressBar = document.getElementById('progress-bar');
+            const percentText = document.getElementById('percentage-text');
+            const statusText = document.getElementById('status-text');
+            
+            progressBar.style.width = '0%';
+            let p = 0;
+            statusText.textContent = `Menghubungkan ke server...`;
+
+            // Simulasi animasi UI sambil menunggu fetch API
+            const fakeLoad = setInterval(() => {
+                p += Math.floor(Math.random() * 10) + 2;
+                if(p > 90) p = 90; // Berhenti di 90% nunggu data API
+                
+                progressBar.style.width = `${p}%`;
+                percentText.textContent = `${p}%`;
+
+                if(p > 50) statusText.textContent = 'Mengekstrak media...';
+            }, 300);
+
+            try {
+                let fetchUrl = '';
+                let apiHost = '';
+                let resultData = { title: '', thumb: '', link: '' };
+
+                // Deteksi & Konfigurasi Endpoint berdasarkan Platform Tab Aktif
+                if (currentPlatform === 'youtube') {
+                    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+                    if (!match) throw new Error('Format tautan YouTube tidak valid.');
+                    fetchUrl = `https://youtube-mp36.p.rapidapi.com/dl?id=${match[1]}`;
+                    apiHost = 'youtube-mp36.p.rapidapi.com';
+                } 
+                else if (currentPlatform === 'tiktok') {
+                    if (!url.includes('tiktok.com') && !url.includes('douyin.com')) throw new Error('Format tautan TikTok tidak valid.');
+                    fetchUrl = `https://tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com/index?url=${encodeURIComponent(url)}`;
+                    apiHost = 'tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com';
+                } 
+                else if (currentPlatform === 'spotify') {
+                    if (!url.includes('spotify.com')) throw new Error('Format tautan Spotify tidak valid.');
+                    fetchUrl = `https://spotify-downloader9.p.rapidapi.com/downloadSong?url=${encodeURIComponent(url)}`;
+                    apiHost = 'spotify-downloader9.p.rapidapi.com';
+                }
+
+                const res = await fetch(fetchUrl, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-host': apiHost,
+                        'x-rapidapi-key': RAPIDAPI_KEY
+                    }
+                });
+
+                let data = {};
+                const contentType = res.headers.get("content-type");
+                if (contentType && contentType.includes("application/json")) {
+                    data = await res.json();
+                } else {
+                    const textResponse = await res.text();
+                    try { data = JSON.parse(textResponse); } catch (e) { data = { link: textResponse }; }
+                }
+
+                clearInterval(fakeLoad); // Hentikan animasi loading simulasi
+
+                if (!res.ok || data.status === 'error' || data.error) {
+                    throw new Error(data.message || data.error || data.msg || 'Terjadi kesalahan dari server API.');
+                }
+
+                // Ekstraksi Data Spesifik Platform
+                if (currentPlatform === 'youtube') {
+                    resultData.title = data.title || 'Audio YouTube Siap';
+                    resultData.thumb = data.thumb || data.thumbnail || `https://i.ytimg.com/vi/${url.match(/(?:youtu\.be\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/)[1]}/mqdefault.jpg`;
+                    resultData.link = data.link || data.downloadUrl || data.url || findMediaUrl(data);
+                } 
+                else if (currentPlatform === 'tiktok') {
+                    resultData.title = data.title || data.desc || data.description || 'Video TikTok Siap';
+                    resultData.thumb = data.cover || data.thumbnail || data.thumb || platforms.tiktok.mockThumb;
+                    resultData.link = data.video_url || data.play || data.hdplay || (data.data && data.data.play) || findMediaUrl(data);
+                } 
+                else if (currentPlatform === 'spotify') {
+                    resultData.title = data.title || data.name || data.track_name || 'Lagu Spotify Siap';
+                    resultData.thumb = data.cover || data.thumbnail || data.image || platforms.spotify.mockThumb;
+                    resultData.link = data.downloadUrl || data.download_url || data.url || data.link || findMediaUrl(data);
+                }
+
+                // Validasi link unduhan
+                if (!resultData.link || !resultData.link.startsWith('http')) {
+                    console.error('Data API Mentah:', data);
+                    throw new Error('Server tidak memberikan tautan media yang dapat diunduh.');
+                }
+
+                // Finalisasi Progress Bar (Sentuh 100%)
+                progressBar.style.width = '100%';
+                percentText.textContent = '100%';
+                statusText.textContent = 'Selesai!';
+                
+                currentDownloadUrl = resultData.link;
+                
+                // Animasi masuk ke halaman hasil
+                setTimeout(() => showRealResult(resultData), 500);
+
+            } catch (err) {
+                clearInterval(fakeLoad);
+                progressArea.classList.add('hidden');
+                form.classList.remove('hidden');
+                document.getElementById('error-text').textContent = err.message || 'Gagal terhubung ke API. Silakan coba lagi.';
+                document.getElementById('error-message').classList.add('visible');
+            }
+        });
+
+        // Tampilkan Kartu Hasil Real (Menampilkan Data dari Fetch)
+        function showRealResult(dataObj) {
+            progressArea.classList.add('hidden');
+            resultCard.classList.remove('hidden');
+            resultCard.classList.add('fade-in');
+
+            const thumbEl = document.getElementById('res-thumb');
+            thumbEl.src = dataObj.thumb;
+            
+            if(platforms[currentPlatform].isSquare) thumbEl.classList.remove('yt-format');
+            else thumbEl.classList.add('yt-format');
+
+            document.getElementById('res-title').textContent = dataObj.title;
+            
+            const badge = document.getElementById('res-badge');
+            badge.innerHTML = `<i class="fa-brands ${platforms[currentPlatform].icon}"></i> ${currentPlatform.charAt(0).toUpperCase() + currentPlatform.slice(1)}`;
+            document.getElementById('res-type').innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--success-color); margin-left: 6px;"></i> File ${platforms[currentPlatform].format}`;
+        }
+
+        // Action Tombol Unduh Akhir
+        downloadBtn.addEventListener('click', () => {
+            if(currentDownloadUrl) {
+                const originalText = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = '<i class="fa-solid fa-check"></i> Dialihkan...';
+                downloadBtn.style.background = 'linear-gradient(180deg, var(--success-color) 0%, #059669 100%)';
+                downloadBtn.style.color = 'white';
+                
+                // Buka Tab Unduhan Asli
+                window.open(currentDownloadUrl, '_blank');
+
+                setTimeout(() => {
+                    // Reset tombol setelah 3 detik
+                    downloadBtn.innerHTML = originalText;
+                    downloadBtn.style.background = '';
+                    downloadBtn.style.color = '';
+                }, 3000);
+            }
+        });
+
+        // Reset App ke Form Awal
+        function resetUI() {
+            form.classList.remove('hidden');
+            progressArea.classList.add('hidden');
+            resultCard.classList.add('hidden');
+            resultCard.classList.remove('fade-in');
+            urlInput.value = '';
+            document.getElementById('error-message').classList.remove('visible');
+        }
+
+        convertAnotherBtn.addEventListener('click', resetUI);
+        urlInput.addEventListener('input', () => document.getElementById('error-message').classList.remove('visible'));
+
+    </script>
+</body>
+</html>
